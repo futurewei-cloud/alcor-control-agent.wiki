@@ -1,0 +1,64 @@
+= Running full suite of aca_tests
+Eric Li <sze.li@futurewei.com>
+v0.1, 2020-11-24
+:toc: right
+:sectnums:
+
+This document explains how to run the full suite of aca_tests
+
+== Setting up OVS for test running:
+
+Install OVS on the clean ubuntu 18.04 system 
+
+[source,shell]
+------------------------------------------------------------
+apt install openvswitch-switch
+------------------------------------------------------------
+
+If you start a new container, you will need:
+
+[source,shell]
+------------------------------------------------------------
+/etc/init.d/openvswitch-switch restart
+ovs-vswitchd --pidfile --detach
+------------------------------------------------------------
+
+== Basic tests works on container/VM/Physical machines
+
+[source,shell]
+------------------------------------------------------------
+./build/tests/aca_tests
+------------------------------------------------------------
+
+== Two machines L2 traffic test works on container/VM/Physical machines
+
+[source,shell]
+------------------------------------------------------------
+On Child with IP 10.213.43.188:
+./build/tests/aca_tests --gtest_also_run_disabled_tests --gtest_filter=*DISABLED_2_ports_CREATE_test_traffic_CHILD -p 10.213.43.187
+
+On Parent with IP 10.213.43.187:
+./build/tests/aca_tests --gtest_also_run_disabled_tests --gtest_filter=*DISABLED_2_ports_CREATE_test_traffic_PARENT -c 10.213.43.188
+------------------------------------------------------------
+
+== Additional one machine tests which only works on VM/Physical machines with docker support
+
+[source,shell]
+------------------------------------------------------------
+./build/tests/aca_tests --gtest_also_run_disabled_tests --gtest_filter=*DISABLED_l2_dhcp_test
+
+./build/tests/aca_tests --gtest_also_run_disabled_tests --gtest_filter=*DISABLED_l3_dhcp_test
+
+./build/tests/aca_tests --gtest_also_run_disabled_tests --gtest_filter=*DISABLED_2_ports_ROUTING_test_traffic_one_machine -c 10.213.43.188
+------------------------------------------------------------
+
+== Additional two machines tests which only works on VM/Physical machines with docker support
+
+[source,shell]
+------------------------------------------------------------
+On Child with IP 10.213.43.188:
+./build/tests/aca_tests --gtest_also_run_disabled_tests --gtest_filter=*DISABLED_2_ports_ROUTING_test_traffic_CHILD -p 10.213.43.187
+
+On Parent with IP 10.213.43.187:
+./build/tests/aca_tests --gtest_also_run_disabled_tests --gtest_filter=*DISABLED_2_ports_ROUTING_test_traffic_PARENT -c 10.213.43.188
+------------------------------------------------------------
