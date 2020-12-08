@@ -19,6 +19,11 @@ Openflow Setup (different subnet 2 ports and 2 ports + router on 10.213.43.188 a
 
 [source,shell]
 ------------------------------------------------------------
+//reset the environment
+docker kill con1
+docker kill con2
+docker rm con1
+docker rm con2
 ovs-vsctl del-br br-int
 ovs-vsctl del-br br-tun
 
