@@ -41,6 +41,17 @@ On Parent with IP 10.213.43.187:
 ./build/tests/aca_tests --gtest_also_run_disabled_tests --gtest_filter=*DISABLED_2_ports_CREATE_test_traffic_PARENT -c 10.213.43.188
 ------------------------------------------------------------
 
+== (GoalStateV2) Two machines L2 traffic test works on container/VM/Physical machines
+
+[source,shell]
+------------------------------------------------------------
+On Child with IP 10.213.43.188:
+./build/tests/aca_tests --gtest_also_run_disabled_tests --gtest_filter=*DISABLED_2_ports_CREATE_test_traffic_CHILD_V2 -p 10.213.43.187
+
+On Parent with IP 10.213.43.187:
+./build/tests/aca_tests --gtest_also_run_disabled_tests --gtest_filter=*DISABLED_2_ports_CREATE_test_traffic_PARENT_V2 -c 10.213.43.188
+------------------------------------------------------------
+
 == Additional one machine tests which only works on VM/Physical machines with docker support
 
 [source,shell]
