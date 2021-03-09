@@ -65,7 +65,7 @@ On Parent with IP 10.213.43.187:
 ./build/tests/aca_tests --gtest_also_run_disabled_tests --gtest_filter=*DISABLED_2_ports_ROUTING_test_traffic_one_machine_V2 -c 10.213.43.187 [IP of its own machine]
 ------------------------------------------------------------
 
-== Additional two machines tests which only works on VM/Physical machines with docker support
+== Additional two machines L3 tests which only works on VM/Physical machines with docker support
 
 [source,shell]
 ------------------------------------------------------------
@@ -76,7 +76,7 @@ On Parent with IP 10.213.43.187:
 ./build/tests/aca_tests --gtest_also_run_disabled_tests --gtest_filter=*DISABLED_2_ports_ROUTING_test_traffic_PARENT -c 10.213.43.188
 ------------------------------------------------------------
 
-== (GoalStateV2) Additional two machines tests which only works on VM/Physical machines with docker support
+== (GoalStateV2) Additional two machines L3 tests which only works on VM/Physical machines with docker support
 
 [source,shell]
 ------------------------------------------------------------
