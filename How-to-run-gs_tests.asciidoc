@@ -1,0 +1,18 @@
+= Running gs_tests
+Eric Li <sze.li@futurewei.com>
+v0.1, 2020-11-24
+:toc: right
+:sectnums:
+
+This document explains how to run gs_tests, which is used to send goal states to AlcorControlAgent
+
+== Two machines setup works on container/VM/Physical machines
+
+[source,shell]
+------------------------------------------------------------
+On one machine with IP 172.17.0.2:
+./build/bin/AlcorControlAgent -d
+
+On another machine:
+./build/tests/gs_tests -s 172.17.0.2 -d
+------------------------------------------------------------
