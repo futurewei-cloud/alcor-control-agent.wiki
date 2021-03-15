@@ -15,7 +15,7 @@ CMakeLists.txt		README.md		build			etc			test
 
 Noticed git status shows a clean state and the alcor directory under aca.
 
-In the event that a user move forward the Alcor submodule in the local branch unintentionally:
+In the event that a user move the Alcor submodule in the local branch unintentionally (that could happen when switching a development branch which points to a different Alcor submodule):
 
 [source,shell]
 ------------------------------------------------------------
@@ -45,6 +45,9 @@ Changes not staged for commit:
 
 no changes added to commit (use "git add" and/or "git commit -a")
 ericli@Erics-MacBook-Pro aca-dev % 
+
+try to do the below to see if that fixes it:
+ericli@Erics-MacBook-Pro aca-dev % git submodule update --init --recursive
 ------------------------------------------------------------
 
 You can simply move Alcor submodule back to the offical master's location seen at: https://github.com/futurewei-cloud/alcor-control-agent (e.g. alcor @ 2d1490d)
