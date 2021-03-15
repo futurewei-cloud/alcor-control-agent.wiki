@@ -86,3 +86,14 @@ On Child with IP 10.213.43.188:
 On Parent with IP 10.213.43.187:
 ./build/tests/aca_tests --gtest_also_run_disabled_tests --gtest_filter=*DISABLED_2_ports_ROUTING_test_traffic_PARENT_V2 -c 10.213.43.188
 ------------------------------------------------------------
+
+== Additional two machines ARP tests which only works on VM/Physical machines with docker support
+
+[source,shell]
+------------------------------------------------------------
+On Child with IP 10.213.43.188:
+./build/tests/aca_tests --gtest_also_run_disabled_tests --gtest_filter=*DISABLED_l2_arp_test_CHILD -p 10.213.43.187
+
+On Parent with IP 10.213.43.187:
+./build/tests/aca_tests --gtest_also_run_disabled_tests --gtest_filter=*DISABLED_l2_arp_test_PARENT -c 10.213.43.188
+------------------------------------------------------------
