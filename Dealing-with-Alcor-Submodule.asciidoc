@@ -45,12 +45,16 @@ Changes not staged for commit:
 
 no changes added to commit (use "git add" and/or "git commit -a")
 ericli@Erics-MacBook-Pro aca-dev % 
+------------------------------------------------------------
 
 try to do the below to see if that fixes it:
+
+[source,shell]
+------------------------------------------------------------
 ericli@Erics-MacBook-Pro aca-dev % git submodule update --init --recursive
 ------------------------------------------------------------
 
-You can simply move Alcor submodule back to the offical master's location seen at: https://github.com/futurewei-cloud/alcor-control-agent (e.g. alcor @ 2d1490d)
+You can also move Alcor submodule back to the offical master's location seen at: https://github.com/futurewei-cloud/alcor-control-agent (e.g. alcor @ 2d1490d)
 
 [source,shell]
 ------------------------------------------------------------
